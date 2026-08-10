@@ -1,0 +1,74 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #f5f5f5;
+}
+
+.status-container {
+    min-height: 100vh;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.status-card {
+    width: 100%;
+    max-width: 400px;
+    padding: 24px;
+    border: 1px solid #dddddd;
+    border-radius: 12px;
+    background-color: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.status-card header {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.status-card header p {
+    color: #555555;
+}
+
+.skills {
+    margin-bottom: 24px;
+}
+
+.skills ul {
+    padding: 0;
+    list-style: none;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.skills li{
+    background-color: #eeeeee;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+button {
+    padding: 10px 15px;
+    margin: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    .status-card {
+        padding: 18px;
+    }
+
+    .status-card h1 {
+        font-size: 24px;
+    }
+
+    .status-container {
+        padding: 12px;
+    }
+}
