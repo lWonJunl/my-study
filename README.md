@@ -9,17 +9,17 @@
 | C | 기본 입출력, 산술 연산, 조건문, 백준 문제 풀이 |
 | Python | 기본 입출력, 조건문, 반복문, 문자열 처리, 백준 문제 풀이 |
 | Java | 기본 문법, 객체 지향, 컬렉션, 예외 처리 |
-| Frontend | 시맨틱 HTML, 반응형 CSS, JavaScript, DOM, Fetch API |
+| Frontend | 시맨틱 HTML, 반응형 CSS, JavaScript, DOM, Promise와 Fetch API |
 | Backend | Node.js 24 LTS, Express CRUD API, 비동기 처리와 오류 응답 |
 | AI/Data Analysis | NumPy·pandas·Matplotlib 기반 데이터 처리와 시각화 |
-| Machine Learning | scikit-learn KNN 분류, 데이터 분할과 정확도 평가 |
+| Machine Learning | scikit-learn KNN 분류, 층화 데이터 분할과 성능 평가 |
 | Database | SQL 조회, CRUD, 조인, 서브쿼리, CTE, 윈도 함수, 트랜잭션 |
 
 ## 최근 학습
 
-- [Express 비동기 사용자 관리](Backend/NodeJS/14_ExpressUpdateUser.js): `async/await`와 오류 처리를 사용해 사용자 CRUD API를 구성했습니다.
-- [비동기 사용자 화면](Frontend/18_async_await_users/index.html): 사용자 CRUD API를 비동기 요청으로 호출하고 로딩·오류 상태를 표시했습니다.
-- [SQL 윈도 함수](Database/SQL/26_WindowFunctions.sql): `ROW_NUMBER`, `RANK`, `DENSE_RANK`로 전체·그룹별 순위를 계산했습니다.
+- [Java 예외 처리 복습](Programming/Java/Java29ExceptionReturn.java): `try-catch-finally`에서 반환값과 종료 처리를 확인했습니다.
+- [Promise와 비동기 흐름](Frontend/21_promise_basics.js): Promise 반환값과 `async` 함수의 결과를 비교하고 `await`로 처리했습니다.
+- [pandas 그룹 집계](AI/DataAnalysis/09_PandasGroupByMissing.py): 그룹별 평균·유효값 개수·전체 행 개수를 비교했습니다.
 
 ## 저장소 구조
 
@@ -84,6 +84,8 @@ my-study/
 | `Java25CollectionPractice.java` | `HashSet`으로 중복 이름을 제거하고 인원 수 세기 |
 | `Java26Queue.java` | `Queue`의 선입선출 방식으로 항목 추가·조회·처리하기 |
 | `Java27Deque.java` | `Deque`의 양쪽 끝 조작과 스택처럼 사용하는 방법 익히기 |
+| `Java28DequePractice.java` | `Deque`를 스택처럼 활용해 작업 이력 추가·취소하기 |
+| `Java29ExceptionReturn.java` | 예외가 발생했을 때 반환값과 `finally` 실행 흐름 확인하기 |
 
 ## Frontend
 
@@ -107,6 +109,9 @@ my-study/
 | `16_fetch_delete_user/` | Fetch API로 사용자를 조회·등록·삭제하기 |
 | `17_fetch_update_user/` | Fetch API와 PUT 요청으로 사용자 정보 수정하기 |
 | `18_async_await_users/` | `async/await`로 사용자 CRUD 요청과 로딩·오류 상태 처리하기 |
+| `19_async_flow_practice.js` | 성공·HTTP 오류·네트워크 오류의 비동기 처리 흐름 연습하기 |
+| `20_dom_practice/` | JavaScript로 DOM 요소를 만들고 목록에 추가하기 |
+| `21_promise_basics.js` | Promise와 `async` 함수의 반환값, `await` 동작 확인하기 |
 
 프론트엔드 예제는 해당 HTML 파일을 브라우저에서 열어 실행할 수 있습니다.
 
@@ -114,11 +119,11 @@ my-study/
 
 | 파일 | 학습 주제 |
 | --- | --- |
-| `01_basics.js` | Node.js 출력, 명령줄 인자 처리, 숫자 검증과 `os` 내장 모듈 사용하기 |
+| `01_Basics.js` | Node.js 출력, 명령줄 인자 처리, 숫자 검증과 `os` 내장 모듈 사용하기 |
 | `02_FileSystem.js` | `fs` 모듈로 파일 생성·읽기·추가·덮어쓰기하기 |
 | `03_Module/app.js` | 사용자 모듈을 불러와 계산 함수 사용하기 |
 | `03_Module/calculator.js` | `module.exports`로 더하기·빼기 함수 내보내기 |
-| `04_NPM/index.js` | npm 프로젝트와 `express` 패키지 사용 시작하기 |
+| `04_NPM.js` | npm 프로젝트에서 `express` 패키지 사용하기 |
 | `05_Express.js` | Express 서버와 기본 라우트 만들기 |
 | `06_ExpressParams.js` | URL 경로 파라미터 처리하기 |
 | `07_ExpressQuery.js` | 쿼리 문자열 읽기 |
@@ -142,6 +147,7 @@ my-study/
 | `06_PandasMerge.py` | 여러 DataFrame을 `merge`로 결합하기 |
 | `07_MatplotlibBasics.py` | Matplotlib로 기본 그래프 그리기 |
 | `08_PandasVisualization.py` | pandas 데이터를 시각화하기 |
+| `09_PandasGroupByMissing.py` | 그룹별 평균, 결측치를 제외한 개수와 전체 행 개수 비교하기 |
 
 ## Machine Learning
 
@@ -149,6 +155,7 @@ my-study/
 | --- | --- |
 | `01_KNNClassification.py` | scikit-learn KNN 분류 모델 학습, 예측과 정확도 평가하기 |
 | `02_TrainTestSplit.py` | 데이터를 학습·테스트 세트로 나누고 모델 성능 평가하기 |
+| `03_StratifiedSplit.py` | 클래스 비율을 유지하는 층화 분할과 분류 리포트 확인하기 |
 
 ## Database
 
@@ -180,6 +187,7 @@ my-study/
 | `24_Union.sql` | `UNION`과 `UNION ALL`로 여러 조회 결과 결합하기 |
 | `25_CTE.sql` | CTE로 집계 결과를 이름 붙여 후속 쿼리에서 사용하기 |
 | `26_WindowFunctions.sql` | 윈도 함수로 전체·부서별 순위와 동점 순위 계산하기 |
+| `27_WhereHavingPractice.sql` | `WHERE`로 행을 거른 뒤 `GROUP BY`·`HAVING`으로 고객별 합계 필터링하기 |
 
 ## 학습 목표
 
