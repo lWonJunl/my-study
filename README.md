@@ -206,4 +206,4 @@ my-study/
 
 ## 라이선스
 
-[MIT + NO CLAUDE License (MITNC-1.0)](LICENSE)로 배포합니다. 외부 자료는 각 권리자의 조건을 따릅니다.
+[MIT + No Capture License (MITNC-1.1)](LICENSE)로 배포합니다. 외부 자료는 각 권리자의 조건을 따릅니다.
